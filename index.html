@@ -37,9 +37,9 @@ nav a[aria-current]:after{content:'';position:absolute;bottom:0;left:0;right:0;h
 .primary:not(.profile):hover{transform:translateY(-2px)}
 .view-projects{position:relative;overflow:hidden;isolation:isolate}
 @media screen and (any-hover:hover) and (prefers-reduced-motion:no-preference){
-  body:not(:has(#motion.paused)) .view-projects:hover{transform:translateY(-4px) scale(1.045);box-shadow:0 12px 34px #245dff80,inset 0 1px #ffffff50}
-  body:not(:has(#motion.paused)) .view-projects:hover:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 20%,#ffffff55 50%,transparent 80%);animation:view-shine 1.35s ease-in-out infinite}
-  body:not(:has(#motion.paused)) .view-projects:hover .down{animation:view-arrow .8s ease-in-out infinite}
+  body .view-projects:hover{transform:translateY(-4px) scale(1.045);box-shadow:0 12px 34px #245dff80,inset 0 1px #ffffff50}
+  body .view-projects:hover:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 20%,#ffffff55 50%,transparent 80%);animation:view-shine 1.35s ease-in-out infinite}
+  body .view-projects:hover .down{animation:view-arrow .8s ease-in-out infinite}
 }
 @keyframes view-shine{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
 @keyframes view-arrow{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
@@ -47,12 +47,7 @@ nav a[aria-current]:after{content:'';position:absolute;bottom:0;left:0;right:0;h
 .hero{position:relative;display:flex;align-items:center;min-height:clamp(490px,42vw,565px);padding-block:64px}
 body{isolation:isolate}
 #flow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
-.controls{display:flex;align-items:center;gap:14px}
-#motion{width:38px;height:38px;border-radius:50%;background:#111a2b;color:#a2beff;border:1px solid #2e3b56}
-#motion .icon{width:16px;height:16px;display:block;margin:auto}
-#motion:hover{color:white;border-color:#739eff;background:#1d3056}
-#motion:not(.paused) .resume,#motion.paused .pause{display:none}
-@media(max-width:500px){.controls{gap:8px}#motion{width:34px;height:34px}.bar .talk{padding-inline:9px}}
+@media(max-width:500px){.bar .talk{padding-inline:9px}}
 @media(max-width:390px){.bar .talk .icon{display:none}.bar .talk{font-size:12px}}
 @media(max-width:354px){.bar .talk{display:none}}
 @media print{#flow{display:none}}
@@ -121,11 +116,11 @@ p,dialog li{color:var(--muted)}
 .skill.googlegemini{--move:skill-shine}
 .skill.githubcopilot{--move:skill-nod}
 @media screen and (any-hover:hover) and (prefers-reduced-motion:no-preference){
-  body:not(:has(#motion.paused)) .skill:hover .mark{scale:1.15;filter:drop-shadow(0 0 6px color-mix(in srgb,currentColor 48%,transparent))}
-  body:not(:has(#motion.paused)) .skill:hover .mark:before{opacity:.24}
-  body:not(:has(#motion.paused)) .skill:hover .mark:after{opacity:.67;animation:skill-orbit 3.5s linear infinite}
-  body:not(:has(#motion.paused)) .skill:hover .icon{animation:var(--move) 1.85s ease-in-out infinite}
-  body:not(:has(#motion.paused)) .skill:hover .skill-name{color:color-mix(in srgb,currentColor 65%,white);translate:4px 0}
+  body .skill:hover .mark{scale:1.15;filter:drop-shadow(0 0 6px color-mix(in srgb,currentColor 48%,transparent))}
+  body .skill:hover .mark:before{opacity:.24}
+  body .skill:hover .mark:after{opacity:.67;animation:skill-orbit 3.5s linear infinite}
+  body .skill:hover .icon{animation:var(--move) 1.85s ease-in-out infinite}
+  body .skill:hover .skill-name{color:color-mix(in srgb,currentColor 65%,white);translate:4px 0}
 }
 @keyframes skill-orbit{to{rotate:360deg}}
 @keyframes skill-hop{0%,62%,100%{transform:none}18%{transform:translateY(-3px) rotate(-18deg)}36%{transform:rotate(12deg)}48%{transform:rotate(-5deg)}}
@@ -325,19 +320,19 @@ dialog li+li,dialog p+p{margin-top:10px}
   }
 }
 @media screen and (any-hover:hover) and (prefers-reduced-motion:no-preference){
-  body:not(:has(#motion.paused)) .profile{
+  body .profile{
     transition:transform .32s cubic-bezier(.2,.85,.28,1.4),box-shadow .3s,border-color .24s,background-color .24s
   }
-  body:not(:has(#motion.paused)) .profile:hover{transform:translateY(-3px) scale(1.035)}
-  body:not(:has(#motion.paused)) .profile:hover:after{
+  body .profile:hover{transform:translateY(-3px) scale(1.035)}
+  body .profile:hover:after{
     content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
     background:linear-gradient(112deg,transparent 30%,rgb(var(--shine)/.18) 44%,#ffffff60 50%,transparent 65%);
     animation:profile-light 2.35s ease-in-out infinite
   }
-  body:not(:has(#motion.paused)) .profile:hover .linkedin{animation:linkedin-hop .72s ease-out both}
-  body:not(:has(#motion.paused)) .profile:hover .github{animation:github-wave .8s ease-out both}
-  body:not(:has(#motion.paused)) .profile:hover .external{animation:profile-arrow .58s .06s ease-in-out both}
-  body:not(:has(#motion.paused)) .profile:active{transform:scale(.97);transition-duration:.1s}
+  body .profile:hover .linkedin{animation:linkedin-hop .72s ease-out both}
+  body .profile:hover .github{animation:github-wave .8s ease-out both}
+  body .profile:hover .external{animation:profile-arrow .58s .06s ease-in-out both}
+  body .profile:active{transform:scale(.97);transition-duration:.1s}
 }
 @keyframes profile-light{
   0%{transform:translateX(-100%)}
@@ -497,15 +492,7 @@ footer .down{transform:rotate(180deg)}
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </nav>
-    <div class="controls">
-      <button id="motion" hidden aria-label="Pause background animation" title="Pause background animation">
-        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path class="pause" d="M5.5 5a2 2 0 0 1 4 0v14a2 2 0 0 1-4 0zm9 0a2 2 0 0 1 4 0v14a2 2 0 0 1-4 0z"/>
-          <path class="resume" d="M6 5a1.6 1.6 0 0 1 2.4-1.4l12 7a1.6 1.6 0 0 1 0 2.8l-12 7A1.6 1.6 0 0 1 6 19z"/>
-        </svg>
-      </button>
-      <a class="btn outline talk" href="#contact">Let’s talk <svg aria-hidden="true" class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-    </div>
+    <a class="btn outline talk" href="#contact">Let’s talk <svg aria-hidden="true" class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     <button id="toggle" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" class="icon menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 17h18"/></svg><svg aria-hidden="true" class="icon close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
   </div>
 </header>
@@ -710,8 +697,7 @@ function addCardMotion(slot) {
     slot.classList.remove('tracking');
   }
   function update(event) {
-    if (event.pointerType==='touch'||reduce.matches||modal.open||
-        document.querySelector('#motion').classList.contains('paused')) return;
+    if (event.pointerType==='touch'||reduce.matches||modal.open) return;
     x=event.clientX;
     y=event.clientY;
     if(frame) return;
@@ -736,7 +722,6 @@ function addCardMotion(slot) {
   slot.querySelector('.more').addEventListener('click',reset);
   window.addEventListener('blur',reset);
   reduce.addEventListener('change',reset);
-  document.getElementById('motion').addEventListener('click',reset);
 }
 document.querySelectorAll('.project-slot').forEach(addCardMotion);
 
@@ -745,7 +730,6 @@ document.querySelectorAll('.project-slot').forEach(addCardMotion);
 function animateName(name) {
   const compact=name.closest('.brand')!==null;
   const target=compact?name.closest('.brand'):name;
-  const motion=document.getElementById('motion');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const limit=x=>Math.max(0,Math.min(1,x));
   let layer, letters=[], frame=0, width=0, cursor=0, aim=0, origin=0;
@@ -808,7 +792,7 @@ function animateName(name) {
     frame=requestAnimationFrame(tick);
   }
   function follow(e){
-    if(e.pointerType==='touch'||reduced.matches||motion.classList.contains('paused'))return;
+    if(e.pointerType==='touch'||reduced.matches)return;
     const rect=name.getBoundingClientRect();
     if(!rect.width)return;
     aim=e.type==='focus'?.5:limit((e.clientX-rect.left)/rect.width);
@@ -829,7 +813,6 @@ function animateName(name) {
     target.addEventListener('focus',e=>{if(target.matches(':focus-visible'))follow(e)});
     target.addEventListener('blur',settle);
   }
-  motion.addEventListener('click',clear);
   reduced.addEventListener('change',clear);
   document.addEventListener('visibilitychange',clear);
   window.addEventListener('resize',clear);
@@ -844,10 +827,7 @@ function startBackground() {
   if (!ctx) return;
   const hero = document.querySelector('.hero');
   const visual = document.querySelector('.visual');
-  const control = document.querySelector('#motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = reduced.matches;
-  try { paused ||= localStorage.getItem('portfolio-motion') === 'off'; } catch {}
   let w,h,top,depth,cx,cy,radius,small,gradient,frame,last=0,time=0;
   let pointerX=0,pointerY=0,dx=0,dy=0;
   const {sin,cos,PI} = Math;
@@ -969,26 +949,17 @@ function startBackground() {
   function sync() {
     cancelAnimationFrame(frame);
     last=0;
-    control.classList.toggle('paused',paused);
-    control.title=paused?'Play animations':'Pause animations';
-    control.setAttribute('aria-label',control.title);
-    if (!paused&&!document.hidden) frame=requestAnimationFrame(tick);
+    if (!reduced.matches && !document.hidden) frame=requestAnimationFrame(tick);
     else draw();
   }
-  control.hidden=false;
-  control.addEventListener('click',()=>{
-    paused=!paused;
-    try { localStorage.setItem('portfolio-motion',paused?'off':'on'); } catch {}
-    sync();
-  });
   document.addEventListener('visibilitychange',sync);
-  reduced.addEventListener('change',e=>{paused=e.matches;sync()});
+  reduced.addEventListener('change',sync);
   window.addEventListener('pointermove',e=>{
-    if(e.pointerType!=='mouse'||paused)return;
+    if(e.pointerType!=='mouse'||reduced.matches)return;
     pointerX=e.clientX/w-.5;pointerY=e.clientY/h-.5;
   },{passive:true});
   window.addEventListener('resize',resize);
-  window.addEventListener('scroll',()=>{if(paused)draw()},{passive:true});
+  window.addEventListener('scroll',()=>{if(reduced.matches)draw()},{passive:true});
   new ResizeObserver(resize).observe(hero);
   resize();sync();
 }
@@ -998,7 +969,6 @@ startBackground();
 function setupTyping() {
   const role=document.querySelector('.role');
   const text=role.textContent;
-  const motion=document.getElementById('motion');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const typed=document.createElement('span');
   typed.className='role-typing';
@@ -1010,7 +980,7 @@ function setupTyping() {
     typed.remove();
   }
   function play(){
-    if(document.hidden||reduced.matches||motion.classList.contains('paused')||role.classList.contains('typing'))return;
+    if(document.hidden||reduced.matches||role.classList.contains('typing'))return;
     role.append(typed);
     role.classList.add('typing');
     let index=0;
@@ -1028,7 +998,6 @@ function setupTyping() {
   role.addEventListener('pointerenter',event=>{
     if(event.pointerType==='mouse'||event.pointerType==='pen')play();
   });
-  motion.addEventListener('click',()=>motion.classList.contains('paused')?finish():play());
   reduced.addEventListener('change',finish);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)finish()});
   play();
@@ -1041,7 +1010,6 @@ function setupTimeline(){
   const section=document.querySelector('#experience');
   const title=document.querySelector('#history');
   const rows=[...section.querySelectorAll('.timeline li')];
-  const motion=document.getElementById('motion');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let nextStart=0;
   function reset(){
@@ -1049,7 +1017,7 @@ function setupTimeline(){
     for(const item of [title,...rows])item.classList.remove('reveal');
   }
   const observer=new IntersectionObserver(entries=>{
-    if(reduced.matches||motion.classList.contains('paused'))return;
+    if(reduced.matches)return;
     for(const entry of entries){
       if(!entry.isIntersecting||entry.target.classList.contains('reveal'))continue;
       const now=performance.now();
@@ -1069,7 +1037,6 @@ function setupTimeline(){
     if(!entry.isIntersecting&&entry.boundingClientRect.top>=window.innerHeight)reset();
   });
   boundary.observe(section);
-  motion.addEventListener('click',reset);
   reduced.addEventListener('change',reset);
 }
 setupTimeline();
@@ -1080,14 +1047,13 @@ function setupContact(){
   const section=document.querySelector('#contact');
   const heading=section.querySelector('#connect');
   const actions=section.querySelector('.actions');
-  const motion=document.querySelector('#motion');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   function reset(){
     section.classList.remove('arriving');
     actions.classList.remove('arriving');
   }
   const observer=new IntersectionObserver(entries=>{
-    if(reduced.matches||motion.classList.contains('paused'))return;
+    if(reduced.matches)return;
     for(const entry of entries){
       if(entry.target===section){
         if(!entry.isIntersecting&&entry.boundingClientRect.top>0)reset();
@@ -1099,7 +1065,6 @@ function setupContact(){
   });
   [section,heading,actions].forEach(element=>observer.observe(element));
   actions.addEventListener('focusin',()=>actions.classList.remove('arriving'));
-  motion.addEventListener('click',reset);
   reduced.addEventListener('change',reset);
 }
 setupContact();
@@ -1109,7 +1074,6 @@ function animateEmblem() {
   const hit = document.querySelector('.emblem-hit');
   const canvas = document.querySelector('.emblem');
   const ctx = canvas.getContext('2d');
-  const motion = document.getElementById('motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   if (!ctx || !window.Path2D) return;
 
@@ -1235,7 +1199,7 @@ function animateEmblem() {
     ctx.clearRect(0,0,canvas.width,canvas.height);
   }
   function follow(e) {
-    if(e.pointerType==='touch'||reduced.matches||motion.classList.contains('paused'))return;
+    if(e.pointerType==='touch'||reduced.matches)return;
     const box=hit.getBoundingClientRect();
     mx=2*(e.clientX-box.left)/box.width-1;
     my=2*(e.clientY-box.top)/box.height-1;
@@ -1249,7 +1213,6 @@ function animateEmblem() {
   hit.addEventListener('pointercancel',settle);
   window.addEventListener('blur',clear);
   document.addEventListener('visibilitychange',clear);
-  motion.addEventListener('click',clear);
   reduced.addEventListener('change',clear);
 }
 animateEmblem();
